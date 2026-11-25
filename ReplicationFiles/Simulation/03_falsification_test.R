@@ -1,5 +1,3 @@
-## One estimated-nuisance falsification-test replication per batch job.
-
 args <- (commandArgs(trailingOnly=TRUE))
 if(length(args) == 1){
   BATCH <- as.numeric(args[1])  #folder number
@@ -20,18 +18,13 @@ X_BINS <- 5L
 N_GRID <- 101L
 BW_QUANTILE <- c(0.5,0.75,0.9,0.95)
 
-DGP_VALUES <- c("LSIV", "mild", "severe")
-DGP_LABELS <- c(
-  LSIV = "LSIV holds",
-  mild = "Mild violation",
-  severe = "Severe violation"
-)
+OMEGA_VALUES <- 0:5
 
 HYPERPARAMETER <- expand.grid(
   n = seq.int(500L, 4000L, by = 500L),
-  dgp = DGP_VALUES,
+  omega = OMEGA_VALUES,
   type = "continuous",
-  seed = 1:510,
+  seed = 1:500,
   KEEP.OUT.ATTRS = FALSE,
   stringsAsFactors = FALSE
 )
@@ -39,13 +32,13 @@ HYPERPARAMETER <- expand.grid(
 BATCH <- as.integer(BATCH)
 
 N <- HYPERPARAMETER$n[BATCH]
-DGP <- HYPERPARAMETER$dgp[BATCH]
+OMEGA <- HYPERPARAMETER$omega[BATCH]
 TYPE <- HYPERPARAMETER$type[BATCH]
 SEED <- HYPERPARAMETER$seed[BATCH]
 
 message(sprintf(
-  "BATCH=%d/%d: N=%d, dgp=%s, type=%s, seed=%d",
-  BATCH, nrow(HYPERPARAMETER), N, DGP, TYPE, SEED
+  "BATCH=%d/%d: N=%d, omega=%d, type=%s, seed=%d",
+  BATCH, nrow(HYPERPARAMETER), N, OMEGA, TYPE, SEED
 ))
 
 ## The test is run through the public API, `LSIV(falsification = TRUE)`, so the
@@ -54,8 +47,7 @@ message(sprintf(
 ## out of one call, on the cross-fitted nuisances the test requires.
 ## The package always uses the marginal X-cell dictionary.
 
-one_rep <- function(seed, n, dgp, type) {
-  violation <- tolower(dgp)
+one_rep <- function(seed, n, omega, type) {
   data_seed <- as.integer(seed)
   bootstrap_seed <- data_seed + 500000000L
   warnings <- character(0)
@@ -64,7 +56,7 @@ one_rep <- function(seed, n, dgp, type) {
   ans <- withCallingHandlers(
     tryCatch({
       set.seed(data_seed)
-      d <- lsiv_dgp(n, type = type, violation = violation)
+      d <- lsiv_dgp(n, type = type, omega = omega)
       
       ## Separating the data seed from the estimation seed keeps the fit
       ## invariant to the number of parallel workers.  The second seed governs
@@ -119,8 +111,7 @@ one_rep <- function(seed, n, dgp, type) {
   seconds <- proc.time()[[3L]] - started
   
   prefix <- data.frame(
-    dgp = dgp,
-    dgp_label = unname(DGP_LABELS[dgp]),
+    omega = omega,
     n = n,
     type = type,
     seed = seed,
@@ -190,14 +181,14 @@ one_rep <- function(seed, n, dgp, type) {
 row <- one_rep(
   seed = SEED,
   n = N,
-  dgp = DGP,
+  omega = OMEGA,
   type = TYPE
 )
 
-output_columns <- c("dgp", "dgp_label", "n", "type", "seed", "reject")
+output_columns <- c("omega", "n", "type", "seed", "reject")
 
 write.csv(
   row[, output_columns, drop = FALSE],
-  sprintf("Falsification_N%0.4d_%s_B%0.5d.csv", N, DGP, SEED),
+  sprintf("Falsification_N%04d_omega%d_B%05d.csv", N, OMEGA, SEED),
   row.names = FALSE
 )

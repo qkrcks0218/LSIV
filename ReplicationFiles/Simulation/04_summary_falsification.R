@@ -1,20 +1,20 @@
-DGP_VALUES <- c("LSIV", "mild", "severe")
-DGP_LABELS <- c(LSIV = "LSIV holds", mild = "Mild violation",
-                severe = "Severe violation")
-
 raw <- read.csv("Merge_Fal_F.csv")
 
-## Accept either `dgp` or `scenario` as the simulation-design column.
-if (!"dgp" %in% names(raw) && "scenario" %in% names(raw)) {
-  raw$dgp <- raw$scenario
+## Translate scenario names in results from the original three designs.
+if (!"omega" %in% names(raw)) {
+  scenario <- if ("dgp" %in% names(raw)) raw$dgp else raw$scenario
+  if (is.null(scenario)) {
+    stop("Input must contain an omega, dgp, or scenario column.", call. = FALSE)
+  }
+  legacy_omega <- c(lsiv = 0, mild = 3, severe = 4.5)
+  raw$omega <- unname(legacy_omega[tolower(scenario)])
 }
-if (!"dgp" %in% names(raw)) {
-  stop("Input must contain a `dgp` column.", call. = FALSE)
+if (!is.numeric(raw$omega) || any(!is.finite(raw$omega) | raw$omega < 0)) {
+  stop("Violation coefficients must be finite nonnegative numbers.", call. = FALSE)
 }
-raw$dgp <- ifelse(tolower(raw$dgp) == "lsiv", "LSIV", tolower(raw$dgp))
 
 N_VALUES <- sort(unique(raw$n))
-DGP_VALUES <- DGP_VALUES[DGP_VALUES %in% raw$dgp]
+OMEGA_VALUES <- sort(unique(raw$omega))
 
 ## Missing diagnostic columns summarize as NA.
 col <- function(g, name) if (is.null(g[[name]])) rep(NA_real_, nrow(g)) else g[[name]]
@@ -44,8 +44,7 @@ summarize_group <- function(g) {
   half <- if (m) z * sqrt(p * (1 - p) / m + z^2 / (4 * m^2)) /
     (1 + z^2 / m) else NA_real_
   data.frame(
-    dgp = g$dgp[1L],
-    dgp_label = unname(DGP_LABELS[g$dgp[1L]]),
+    omega = g$omega[1L],
     n = g$n[1L], reps = nrow(g), n_ok = m, n_failed = sum(!ok),
     rejections = k, rejection_probability = p, mcse = mcse,
     wilson_lower = max(0, center - half), wilson_upper = min(1, center + half),
@@ -65,38 +64,59 @@ summarize_group <- function(g) {
     mean_seconds = finite_mean(col(g, "seconds")), stringsAsFactors = FALSE)
 }
 
-groups <- split(raw, interaction(raw$dgp, raw$n, drop = TRUE))
+groups <- split(raw, interaction(raw$omega, raw$n, drop = TRUE))
 summary <- do.call(rbind, lapply(groups, summarize_group))
+summary <- summary[order(summary$omega, summary$n), ]
 rownames(summary) <- NULL
-summary$dgp <- factor(summary$dgp, levels = DGP_VALUES)
-summary <- summary[order(summary$dgp, summary$n), ]
-summary$dgp <- as.character(summary$dgp)
 
-colors <- c(LSIV = "#1B6CA8", mild = "#E69F00", severe = "#C0392B")
-shapes <- c(LSIV = 16, mild = 17, severe = 15)
+colors <- c(rgb(0,0,0,0.4),
+            rgb(0,0,0,0.8),
+            rgb(1,0,0,0.4),
+            rgb(1,0,0,0.8),
+            rgb(0,0,1,0.4),
+            rgb(0,0,1,0.8))
+shapes <- rep(c(16L, 17L, 15L, 18L, 3L, 4L), 
+              length.out = length(OMEGA_VALUES))
+cexs <- c(1.5,1,1,1.5,1,1)
+labels <- c(
+  expression(omega == 0 ~ "(LSIV and" ~ H[0] ~ "hold)"),
+  expression(omega == 1 ~ "(" * H[0] ~ "holds)"),
+  expression(omega == 2),
+  expression(omega == 3),
+  expression(omega == 4),
+  expression(omega == 5)
+)
 
 png("Falsification.png",height=5,width=10,unit="in",res=500)
 par(mar=c(3.5,3.5,2,0.5))
 draw_power_curve <- function() {
-  graphics::plot(range(N_VALUES), c(-0.05, 1.05), type = "n",
-                 xlab = "", ylab = "",
+  graphics::plot(c(0,4000), c(-0.05, 1.05), 
+                 type = "n",
+                 xlab = "", 
+                 ylab = "",
+                 xaxt = "n",
                  yaxs = "i",
-                 main = "")
+                 main = "" )
+  axis(1,at=(1:8)*500) 
   
   title(main="Falsification Test")
   title(xlab="Sample size N", ylab="Rejection probability",line=2.5)
   graphics::abline(h = 0.05, lty = 2, col = "gray40")
-  for (dgp in DGP_VALUES) {
-    z <- summary[summary$dgp == dgp, ]
+  for (j in seq_along(OMEGA_VALUES)) {
+    z <- summary[summary$omega == OMEGA_VALUES[j], ]
     # graphics::segments(z$n, z$wilson_lower, z$n, z$wilson_upper,
-    #                    col = colors[dgp])
-    graphics::lines(z$n, z$rejection_probability, type = "b", lwd = 2,
-                    pch = shapes[dgp], col = colors[dgp])
+    #                    col = colors[j])
+    graphics::lines(z$n, z$rejection_probability, 
+                    type = "b", 
+                    lwd = 2,
+                    pch = shapes[j], 
+                    col = colors[j],
+                    cex = cexs[j])
   }
-  graphics::legend("topleft", legend = unname(DGP_LABELS[DGP_VALUES]),
-                   col = colors[DGP_VALUES], pch = shapes[DGP_VALUES],
+  graphics::legend("topleft", legend = labels,
+                   col = colors, pch = shapes, pt.cex=cexs,
                    lty = 1, lwd = 2, bty = "n")
-  text(4000,0.08,"Nominal 0.05",pos=2)
+  text(-200,0.08,"Nominal 0.05",pos=4)
 }
 draw_power_curve()
 dev.off()

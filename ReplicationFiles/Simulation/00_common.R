@@ -53,9 +53,20 @@ lsiv_env_types <- function(name = "SIM_TYPE", default = "both") {
 ## EDIT THE DGP HERE. All observed-data generation, potential-treatment draws,
 ## oracle nuisances, and Monte Carlo truths below use this specification.
 lsiv_dgp_forall <- function(type = c("continuous", "binary"), p = 3L,
-                            violation = c("lsiv", "mild", "severe")) {
+                            violation = c("lsiv", "mild", "severe"),
+                            omega = NULL) {
   type <- match.arg(type)
-  violation <- match.arg(violation)
+  legacy_omega <- c(lsiv = 0, mild = 3, severe = 4.5)
+  if (is.null(omega)) {
+    violation <- match.arg(violation, names(legacy_omega))
+    omega <- unname(legacy_omega[violation])
+  } else {
+    if (!is.numeric(omega) || length(omega) != 1L || !is.finite(omega) || omega < 0) {
+      stop("omega must be a finite nonnegative number.", call. = FALSE)
+    }
+    scenario <- match(omega, legacy_omega)
+    violation <- if (is.na(scenario)) "custom" else names(legacy_omega)[scenario]
+  }
   p <- as.integer(p)
   if (length(p) != 1L || is.na(p) || p < 1L) {
     stop("p must be a positive integer.", call. = FALSE)
@@ -137,23 +148,14 @@ lsiv_dgp_forall <- function(type = c("continuous", "binary"), p = 3L,
   
   
   ## -------------------------------------------------------------------------
-  ## Departure from separability, used by Falsification/01_falsification_test.R.
-  
-  
-  violation_parameters <- switch(
-    violation,
-    lsiv   = list(kappa = 0),
-    mild   = list(kappa = 3),
-    severe = list(kappa = 4.5)
-  )
+  ## Departure from separability used by 03_falsification_test.R.
   
   b_shape <- function(y0) {
     4 * y0 * (1 - y0) * exp(-(y0 - 0.5)^2)
   }
   
   log_alpha <- function(y0, z, W, X = NULL) {
-    log_delta(y0, W, X) -
-      (2 * z - 1) * violation_parameters$kappa * b_shape(y0)
+    log_delta(y0, W, X) - (2 * z - 1) * omega * b_shape(y0)
   }
   alpha <- function(y0, z, W, X = NULL) exp(log_alpha(y0, z, W, X))
   
@@ -162,7 +164,7 @@ lsiv_dgp_forall <- function(type = c("continuous", "binary"), p = 3L,
     p_z1 = p_z1, draw_y0 = draw_y0, draw_y1 = draw_y1,
     density_y0 = density_y0, alpha_shape = alpha_shape,
     log_delta = log_delta, log_gamma = log_gamma,
-    violation = violation, violation_parameters = violation_parameters,
+    violation = violation, violation_parameters = list(kappa = omega),
     baseline_alpha_shape = alpha_shape, b_shape = b_shape,
     log_alpha = log_alpha, alpha = alpha
   )
@@ -176,10 +178,9 @@ lsiv_alpha_shape <- function(y, type = c("continuous", "binary")) {
 
 ## Generic sampler. Do not repeat DGP formulas here.
 lsiv_dgp <- function(n, type = c("continuous", "binary"), p = 3L,
-                     violation = c("lsiv", "mild", "severe")) {
+                     violation = c("lsiv", "mild", "severe"), omega = NULL) {
   type <- match.arg(type)
-  violation <- match.arg(violation)
-  spec <- lsiv_dgp_forall(type, p, violation)
+  spec <- lsiv_dgp_forall(type, p, violation, omega = omega)
   X <- spec$draw_x(n)
   W <- spec$x_index(X)
   pZ1 <- spec$p_z1(W)
@@ -205,7 +206,7 @@ lsiv_dgp <- function(n, type = c("continuous", "binary"), p = 3L,
   list(Y = Y, A = A, Z = Z, X = X, Y0 = Y0, Y1 = Y1, W = W,
        A0 = A0, A1 = A1, pA = pA, pA0 = pA0, pA1 = pA1, pZ1 = pZ1,
        logdelta = logdelta, loggamma = loggamma, type = type,
-       violation = violation,
+       violation = spec$violation,
        alpha = exp(ifelse(Z == 1, logalpha_z1, logalpha_z0)),
        alpha_z0 = exp(logalpha_z0), alpha_z1 = exp(logalpha_z1),
        logalpha = ifelse(Z == 1, logalpha_z1, logalpha_z0),
@@ -215,12 +216,12 @@ lsiv_dgp <- function(n, type = c("continuous", "binary"), p = 3L,
 ## Generic oracle calculation from the same central DGP specification.
 lsiv_oracle_nuisance <- function(X, grid, weights,
                                  type = c("continuous", "binary"),
-                                 violation = c("lsiv", "mild", "severe")) {
+                                 violation = c("lsiv", "mild", "severe"),
+                                 omega = NULL) {
   type <- match.arg(type)
-  violation <- match.arg(violation)
   X <- as.matrix(X)
   n <- nrow(X); M <- length(grid)
-  spec <- lsiv_dgp_forall(type, ncol(X), violation)
+  spec <- lsiv_dgp_forall(type, ncol(X), violation, omega = omega)
   W <- spec$x_index(X)
   pZ1 <- spec$p_z1(W)
   fy <- matrix(spec$density_y0(grid, W, X), nrow = n, ncol = M)
