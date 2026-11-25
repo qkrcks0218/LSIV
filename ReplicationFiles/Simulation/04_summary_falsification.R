@@ -79,12 +79,12 @@ shapes <- rep(c(16L, 17L, 15L, 18L, 3L, 4L),
               length.out = length(OMEGA_VALUES))
 cexs <- c(1.5,1,1,1.5,1,1)
 labels <- c(
-  expression(omega == 0 ~ "(LSIV and" ~ H[0] ~ "hold)"),
-  expression(omega == 1 ~ "(" * H[0] ~ "holds)"),
-  expression(omega == 2),
-  expression(omega == 3),
-  expression(omega == 4),
-  expression(omega == 5)
+  expression(upsilon == 0 ~ "(LSIV and" ~ H[0] ~ "hold)"),
+  expression(upsilon == 1 ~ "(" * H[0] ~ "holds)"),
+  expression(upsilon == 2),
+  expression(upsilon == 3),
+  expression(upsilon == 4),
+  expression(upsilon == 5)
 )
 
 png("Falsification.png",height=5,width=10,unit="in",res=500)
