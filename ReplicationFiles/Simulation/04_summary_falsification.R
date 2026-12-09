@@ -87,7 +87,7 @@ labels <- c(
   expression(upsilon == 5)
 )
 
-png("Falsification.png",height=5,width=10,unit="in",res=500)
+png("Falsification.png",height=4,width=10,unit="in",res=500)
 par(mar=c(3.5,3.5,2,0.5))
 draw_power_curve <- function() {
   graphics::plot(c(0,4000), c(-0.05, 1.05), 
@@ -116,7 +116,7 @@ draw_power_curve <- function() {
   graphics::legend("topleft", legend = labels,
                    col = colors, pch = shapes, pt.cex=cexs,
                    lty = 1, lwd = 2, bty = "n")
-  text(-200,0.08,"Nominal 0.05",pos=4)
+  text(-100,0.08,"Nominal 0.05",pos=4)
 }
 draw_power_curve()
 dev.off()

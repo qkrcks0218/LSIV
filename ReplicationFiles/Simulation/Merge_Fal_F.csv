@@ -156,7 +156,7 @@
 0,500,"continuous",155,FALSE
 0,500,"continuous",156,FALSE
 0,500,"continuous",157,FALSE
-0,500,"continuous",158,NA
+0,500,"continuous",158,FALSE
 0,500,"continuous",159,FALSE
 0,500,"continuous",160,FALSE
 0,500,"continuous",161,FALSE
@@ -2931,7 +2931,7 @@
 5,500,"continuous",430,FALSE
 5,500,"continuous",431,FALSE
 5,500,"continuous",432,FALSE
-5,500,"continuous",433,NA
+5,500,"continuous",433,FALSE
 5,500,"continuous",434,FALSE
 5,500,"continuous",435,FALSE
 5,500,"continuous",436,FALSE
@@ -5133,7 +5133,7 @@
 4,1000,"continuous",132,FALSE
 4,1000,"continuous",133,FALSE
 4,1000,"continuous",134,FALSE
-4,1000,"continuous",135,TRUE
+4,1000,"continuous",135,FALSE
 4,1000,"continuous",136,FALSE
 4,1000,"continuous",137,FALSE
 4,1000,"continuous",138,FALSE
@@ -5213,7 +5213,7 @@
 4,1000,"continuous",212,FALSE
 4,1000,"continuous",213,FALSE
 4,1000,"continuous",214,FALSE
-4,1000,"continuous",215,TRUE
+4,1000,"continuous",215,FALSE
 4,1000,"continuous",216,FALSE
 4,1000,"continuous",217,FALSE
 4,1000,"continuous",218,FALSE
@@ -5288,7 +5288,7 @@
 4,1000,"continuous",287,FALSE
 4,1000,"continuous",288,FALSE
 4,1000,"continuous",289,FALSE
-4,1000,"continuous",290,FALSE
+4,1000,"continuous",290,TRUE
 4,1000,"continuous",291,FALSE
 4,1000,"continuous",292,FALSE
 4,1000,"continuous",293,FALSE
@@ -5421,7 +5421,7 @@
 4,1000,"continuous",420,FALSE
 4,1000,"continuous",421,FALSE
 4,1000,"continuous",422,FALSE
-4,1000,"continuous",423,TRUE
+4,1000,"continuous",423,FALSE
 4,1000,"continuous",424,FALSE
 4,1000,"continuous",425,FALSE
 4,1000,"continuous",426,FALSE
@@ -5603,7 +5603,7 @@
 5,1000,"continuous",102,FALSE
 5,1000,"continuous",103,FALSE
 5,1000,"continuous",104,FALSE
-5,1000,"continuous",105,FALSE
+5,1000,"continuous",105,TRUE
 5,1000,"continuous",106,FALSE
 5,1000,"continuous",107,FALSE
 5,1000,"continuous",108,FALSE
@@ -5622,7 +5622,7 @@
 5,1000,"continuous",121,FALSE
 5,1000,"continuous",122,FALSE
 5,1000,"continuous",123,TRUE
-5,1000,"continuous",124,FALSE
+5,1000,"continuous",124,TRUE
 5,1000,"continuous",125,FALSE
 5,1000,"continuous",126,FALSE
 5,1000,"continuous",127,FALSE
@@ -5708,7 +5708,7 @@
 5,1000,"continuous",207,FALSE
 5,1000,"continuous",208,FALSE
 5,1000,"continuous",209,FALSE
-5,1000,"continuous",210,TRUE
+5,1000,"continuous",210,FALSE
 5,1000,"continuous",211,FALSE
 5,1000,"continuous",212,TRUE
 5,1000,"continuous",213,FALSE
@@ -5797,7 +5797,7 @@
 5,1000,"continuous",296,TRUE
 5,1000,"continuous",297,FALSE
 5,1000,"continuous",298,FALSE
-5,1000,"continuous",299,FALSE
+5,1000,"continuous",299,TRUE
 5,1000,"continuous",300,TRUE
 5,1000,"continuous",301,FALSE
 5,1000,"continuous",302,FALSE
@@ -5891,7 +5891,7 @@
 5,1000,"continuous",390,FALSE
 5,1000,"continuous",391,FALSE
 5,1000,"continuous",392,FALSE
-5,1000,"continuous",393,FALSE
+5,1000,"continuous",393,TRUE
 5,1000,"continuous",394,TRUE
 5,1000,"continuous",395,FALSE
 5,1000,"continuous",396,TRUE
@@ -5913,7 +5913,7 @@
 5,1000,"continuous",412,FALSE
 5,1000,"continuous",413,FALSE
 5,1000,"continuous",414,FALSE
-5,1000,"continuous",415,NA
+5,1000,"continuous",415,TRUE
 5,1000,"continuous",416,FALSE
 5,1000,"continuous",417,FALSE
 5,1000,"continuous",418,FALSE
@@ -6973,7 +6973,7 @@
 1,1500,"continuous",472,FALSE
 1,1500,"continuous",473,FALSE
 1,1500,"continuous",474,FALSE
-1,1500,"continuous",475,TRUE
+1,1500,"continuous",475,FALSE
 1,1500,"continuous",476,FALSE
 1,1500,"continuous",477,FALSE
 1,1500,"continuous",478,FALSE
@@ -7574,7 +7574,7 @@
 3,1500,"continuous",73,TRUE
 3,1500,"continuous",74,TRUE
 3,1500,"continuous",75,FALSE
-3,1500,"continuous",76,FALSE
+3,1500,"continuous",76,TRUE
 3,1500,"continuous",77,FALSE
 3,1500,"continuous",78,TRUE
 3,1500,"continuous",79,TRUE
@@ -7701,7 +7701,7 @@
 3,1500,"continuous",200,FALSE
 3,1500,"continuous",201,FALSE
 3,1500,"continuous",202,FALSE
-3,1500,"continuous",203,TRUE
+3,1500,"continuous",203,FALSE
 3,1500,"continuous",204,FALSE
 3,1500,"continuous",205,FALSE
 3,1500,"continuous",206,FALSE
@@ -7843,7 +7843,7 @@
 3,1500,"continuous",342,FALSE
 3,1500,"continuous",343,TRUE
 3,1500,"continuous",344,FALSE
-3,1500,"continuous",345,TRUE
+3,1500,"continuous",345,FALSE
 3,1500,"continuous",346,FALSE
 3,1500,"continuous",347,FALSE
 3,1500,"continuous",348,FALSE
@@ -8065,7 +8065,7 @@
 4,1500,"continuous",64,TRUE
 4,1500,"continuous",65,FALSE
 4,1500,"continuous",66,TRUE
-4,1500,"continuous",67,FALSE
+4,1500,"continuous",67,TRUE
 4,1500,"continuous",68,TRUE
 4,1500,"continuous",69,FALSE
 4,1500,"continuous",70,FALSE
@@ -8121,7 +8121,7 @@
 4,1500,"continuous",120,FALSE
 4,1500,"continuous",121,FALSE
 4,1500,"continuous",122,TRUE
-4,1500,"continuous",123,TRUE
+4,1500,"continuous",123,FALSE
 4,1500,"continuous",124,FALSE
 4,1500,"continuous",125,FALSE
 4,1500,"continuous",126,FALSE
@@ -8141,7 +8141,7 @@
 4,1500,"continuous",140,TRUE
 4,1500,"continuous",141,TRUE
 4,1500,"continuous",142,FALSE
-4,1500,"continuous",143,TRUE
+4,1500,"continuous",143,FALSE
 4,1500,"continuous",144,FALSE
 4,1500,"continuous",145,TRUE
 4,1500,"continuous",146,FALSE
@@ -8152,7 +8152,7 @@
 4,1500,"continuous",151,FALSE
 4,1500,"continuous",152,FALSE
 4,1500,"continuous",153,TRUE
-4,1500,"continuous",154,TRUE
+4,1500,"continuous",154,FALSE
 4,1500,"continuous",155,FALSE
 4,1500,"continuous",156,FALSE
 4,1500,"continuous",157,FALSE
@@ -8176,7 +8176,7 @@
 4,1500,"continuous",175,TRUE
 4,1500,"continuous",176,FALSE
 4,1500,"continuous",177,TRUE
-4,1500,"continuous",178,TRUE
+4,1500,"continuous",178,FALSE
 4,1500,"continuous",179,TRUE
 4,1500,"continuous",180,FALSE
 4,1500,"continuous",181,FALSE
@@ -8683,7 +8683,7 @@
 5,1500,"continuous",182,FALSE
 5,1500,"continuous",183,TRUE
 5,1500,"continuous",184,TRUE
-5,1500,"continuous",185,FALSE
+5,1500,"continuous",185,TRUE
 5,1500,"continuous",186,TRUE
 5,1500,"continuous",187,TRUE
 5,1500,"continuous",188,TRUE
@@ -8920,7 +8920,7 @@
 5,1500,"continuous",419,TRUE
 5,1500,"continuous",420,TRUE
 5,1500,"continuous",421,TRUE
-5,1500,"continuous",422,FALSE
+5,1500,"continuous",422,TRUE
 5,1500,"continuous",423,TRUE
 5,1500,"continuous",424,TRUE
 5,1500,"continuous",425,TRUE
@@ -8986,7 +8986,7 @@
 5,1500,"continuous",485,FALSE
 5,1500,"continuous",486,TRUE
 5,1500,"continuous",487,TRUE
-5,1500,"continuous",488,FALSE
+5,1500,"continuous",488,TRUE
 5,1500,"continuous",489,TRUE
 5,1500,"continuous",490,TRUE
 5,1500,"continuous",491,TRUE
@@ -10831,7 +10831,7 @@
 3,2000,"continuous",330,FALSE
 3,2000,"continuous",331,FALSE
 3,2000,"continuous",332,TRUE
-3,2000,"continuous",333,FALSE
+3,2000,"continuous",333,TRUE
 3,2000,"continuous",334,FALSE
 3,2000,"continuous",335,FALSE
 3,2000,"continuous",336,TRUE
@@ -11315,7 +11315,7 @@
 4,2000,"continuous",314,TRUE
 4,2000,"continuous",315,TRUE
 4,2000,"continuous",316,TRUE
-4,2000,"continuous",317,FALSE
+4,2000,"continuous",317,TRUE
 4,2000,"continuous",318,TRUE
 4,2000,"continuous",319,FALSE
 4,2000,"continuous",320,TRUE
@@ -13206,7 +13206,7 @@
 2,2500,"continuous",205,FALSE
 2,2500,"continuous",206,FALSE
 2,2500,"continuous",207,FALSE
-2,2500,"continuous",208,TRUE
+2,2500,"continuous",208,FALSE
 2,2500,"continuous",209,FALSE
 2,2500,"continuous",210,FALSE
 2,2500,"continuous",211,FALSE
@@ -13265,7 +13265,7 @@
 2,2500,"continuous",264,FALSE
 2,2500,"continuous",265,FALSE
 2,2500,"continuous",266,FALSE
-2,2500,"continuous",267,FALSE
+2,2500,"continuous",267,TRUE
 2,2500,"continuous",268,FALSE
 2,2500,"continuous",269,FALSE
 2,2500,"continuous",270,FALSE
@@ -13479,7 +13479,7 @@
 2,2500,"continuous",478,FALSE
 2,2500,"continuous",479,FALSE
 2,2500,"continuous",480,FALSE
-2,2500,"continuous",481,FALSE
+2,2500,"continuous",481,TRUE
 2,2500,"continuous",482,FALSE
 2,2500,"continuous",483,FALSE
 2,2500,"continuous",484,FALSE
@@ -13563,7 +13563,7 @@
 3,2500,"continuous",62,FALSE
 3,2500,"continuous",63,FALSE
 3,2500,"continuous",64,TRUE
-3,2500,"continuous",65,TRUE
+3,2500,"continuous",65,FALSE
 3,2500,"continuous",66,FALSE
 3,2500,"continuous",67,FALSE
 3,2500,"continuous",68,TRUE
@@ -13846,7 +13846,7 @@
 3,2500,"continuous",345,TRUE
 3,2500,"continuous",346,FALSE
 3,2500,"continuous",347,FALSE
-3,2500,"continuous",348,TRUE
+3,2500,"continuous",348,FALSE
 3,2500,"continuous",349,TRUE
 3,2500,"continuous",350,TRUE
 3,2500,"continuous",351,FALSE
@@ -13884,7 +13884,7 @@
 3,2500,"continuous",383,FALSE
 3,2500,"continuous",384,TRUE
 3,2500,"continuous",385,TRUE
-3,2500,"continuous",386,FALSE
+3,2500,"continuous",386,TRUE
 3,2500,"continuous",387,FALSE
 3,2500,"continuous",388,TRUE
 3,2500,"continuous",389,TRUE
@@ -13898,7 +13898,7 @@
 3,2500,"continuous",397,TRUE
 3,2500,"continuous",398,FALSE
 3,2500,"continuous",399,TRUE
-3,2500,"continuous",400,FALSE
+3,2500,"continuous",400,TRUE
 3,2500,"continuous",401,TRUE
 3,2500,"continuous",402,TRUE
 3,2500,"continuous",403,FALSE
@@ -13914,7 +13914,7 @@
 3,2500,"continuous",413,FALSE
 3,2500,"continuous",414,FALSE
 3,2500,"continuous",415,FALSE
-3,2500,"continuous",416,TRUE
+3,2500,"continuous",416,FALSE
 3,2500,"continuous",417,FALSE
 3,2500,"continuous",418,TRUE
 3,2500,"continuous",419,FALSE
@@ -16560,8 +16560,8 @@
 3,3000,"continuous",59,TRUE
 3,3000,"continuous",60,FALSE
 3,3000,"continuous",61,FALSE
-3,3000,"continuous",62,FALSE
-3,3000,"continuous",63,FALSE
+3,3000,"continuous",62,TRUE
+3,3000,"continuous",63,TRUE
 3,3000,"continuous",64,TRUE
 3,3000,"continuous",65,TRUE
 3,3000,"continuous",66,TRUE
@@ -16651,7 +16651,7 @@
 3,3000,"continuous",150,TRUE
 3,3000,"continuous",151,TRUE
 3,3000,"continuous",152,FALSE
-3,3000,"continuous",153,TRUE
+3,3000,"continuous",153,FALSE
 3,3000,"continuous",154,FALSE
 3,3000,"continuous",155,TRUE
 3,3000,"continuous",156,TRUE
@@ -16966,7 +16966,7 @@
 3,3000,"continuous",465,FALSE
 3,3000,"continuous",466,TRUE
 3,3000,"continuous",467,FALSE
-3,3000,"continuous",468,TRUE
+3,3000,"continuous",468,FALSE
 3,3000,"continuous",469,TRUE
 3,3000,"continuous",470,TRUE
 3,3000,"continuous",471,FALSE
@@ -18059,6 +18059,7 @@
 0,3500,"continuous",58,FALSE
 0,3500,"continuous",59,FALSE
 0,3500,"continuous",60,FALSE
+0,3500,"continuous",61,FALSE
 0,3500,"continuous",62,FALSE
 0,3500,"continuous",63,FALSE
 0,3500,"continuous",64,FALSE
@@ -19167,7 +19168,7 @@
 2,3500,"continuous",167,FALSE
 2,3500,"continuous",168,FALSE
 2,3500,"continuous",169,TRUE
-2,3500,"continuous",170,FALSE
+2,3500,"continuous",170,TRUE
 2,3500,"continuous",171,FALSE
 2,3500,"continuous",172,FALSE
 2,3500,"continuous",173,FALSE
@@ -19501,7 +19502,7 @@
 3,3500,"continuous",1,TRUE
 3,3500,"continuous",2,TRUE
 3,3500,"continuous",3,TRUE
-3,3500,"continuous",4,TRUE
+3,3500,"continuous",4,FALSE
 3,3500,"continuous",5,TRUE
 3,3500,"continuous",6,FALSE
 3,3500,"continuous",7,TRUE
@@ -19529,7 +19530,7 @@
 3,3500,"continuous",29,FALSE
 3,3500,"continuous",30,TRUE
 3,3500,"continuous",31,FALSE
-3,3500,"continuous",32,TRUE
+3,3500,"continuous",32,FALSE
 3,3500,"continuous",33,FALSE
 3,3500,"continuous",34,FALSE
 3,3500,"continuous",35,TRUE
@@ -19612,7 +19613,7 @@
 3,3500,"continuous",112,TRUE
 3,3500,"continuous",113,TRUE
 3,3500,"continuous",114,FALSE
-3,3500,"continuous",115,FALSE
+3,3500,"continuous",115,TRUE
 3,3500,"continuous",116,TRUE
 3,3500,"continuous",117,TRUE
 3,3500,"continuous",118,TRUE
@@ -19900,7 +19901,7 @@
 3,3500,"continuous",400,TRUE
 3,3500,"continuous",401,TRUE
 3,3500,"continuous",402,TRUE
-3,3500,"continuous",403,FALSE
+3,3500,"continuous",403,TRUE
 3,3500,"continuous",404,TRUE
 3,3500,"continuous",405,TRUE
 3,3500,"continuous",406,TRUE
@@ -22376,9 +22377,9 @@
 2,4000,"continuous",376,FALSE
 2,4000,"continuous",377,FALSE
 2,4000,"continuous",378,FALSE
-2,4000,"continuous",379,FALSE
+2,4000,"continuous",379,TRUE
 2,4000,"continuous",380,FALSE
-2,4000,"continuous",381,TRUE
+2,4000,"continuous",381,FALSE
 2,4000,"continuous",382,FALSE
 2,4000,"continuous",383,FALSE
 2,4000,"continuous",384,FALSE
@@ -22831,7 +22832,7 @@
 3,4000,"continuous",331,TRUE
 3,4000,"continuous",332,TRUE
 3,4000,"continuous",333,TRUE
-3,4000,"continuous",334,FALSE
+3,4000,"continuous",334,TRUE
 3,4000,"continuous",335,TRUE
 3,4000,"continuous",336,TRUE
 3,4000,"continuous",337,TRUE
@@ -22995,7 +22996,7 @@
 3,4000,"continuous",495,TRUE
 3,4000,"continuous",496,TRUE
 3,4000,"continuous",497,TRUE
-3,4000,"continuous",498,TRUE
+3,4000,"continuous",498,FALSE
 3,4000,"continuous",499,TRUE
 3,4000,"continuous",500,TRUE
 4,4000,"continuous",1,TRUE
