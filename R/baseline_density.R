@@ -158,9 +158,9 @@ lsiv_density_at_observed <- function(density, grid, y) {
   }, numeric(1L))
 }
 
-## \NTC{Choose both np/gss and KLIEP/uLSIF mixture weights by MSPE (also known
+## Choose both np/gss and KLIEP/uLSIF mixture weights by MSPE (also known
 ## as ISE). Evaluate the quadratic's stationary point and both endpoints on
-## the exact simplex. Retain `mse` as an alias for `mspe`.}
+## the exact simplex. Retain `mse` as an alias for `mspe`.
 lsiv_density_mspe_weights <- function(H, h) {
   if (!is.numeric(H) || !identical(dim(H), c(2L, 2L)) ||
       !is.numeric(h) || length(h) != 2L ||
@@ -191,7 +191,7 @@ lsiv_density_mspe_weights <- function(H, h) {
   )
 }
 
-## \NTC{MSPE mixture weights for density-ratio candidates.}
+## MSPE mixture weights for density-ratio candidates.
 lsiv_ratio_ensemble_weights <- function(H, h) {
   lsiv_density_mspe_weights(H, h)
 }

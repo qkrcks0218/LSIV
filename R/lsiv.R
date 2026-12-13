@@ -14,16 +14,16 @@
 #'
 #' For a binary or discrete outcome the grid is the *observed support* of the
 #' treatment-free outcome, `sort(unique(Y[A == 0]))`, with counting-measure
-#' weights. \NTC{For a continuous outcome, a fine grid covers the observed
+#' weights. For a continuous outcome, a fine grid covers the observed
 #' range and can include the observed values. Integration weights are
-#' mid-point cell widths.}
+#' mid-point cell widths.
 #'
 #' @param Y,A Outcome and treatment vectors.
 #' @param type One of `"binary"`, `"discrete"`, `"continuous"`.
 #' @param y_ref Reference outcome value; the grid is forced to contain it.
 #' @param n_grid Number of equally spaced points for a continuous outcome.
-#' @param include_observed \NTC{For a continuous outcome, whether to add the
-#'   observed values `Y[A == 0]` to the grid; defaults to TRUE.}
+#' @param include_observed For a continuous outcome, whether to add the
+#'   observed values `Y[A == 0]` to the grid; defaults to TRUE.
 #' @param expand Multiple of `sd(Y[A == 0])` by which the grid range is expanded
 #'   beyond the observed range of the untreated outcomes, for a continuous
 #'   outcome.  Making the expansion proportional to the outcome's own scale
@@ -732,14 +732,14 @@ lsiv_repeated_median_adjustment <- function(estimates, variances) {
 #' fitted mass functions. The `ratio_method` and `ratio_bandwidth` arguments
 #' are used only for continuous outcomes.
 #'
-#' \NTC{For a continuous outcome, the default baseline density combines
+#' For a continuous outcome, the default baseline density combines
 #' \code{np} and \code{gss} candidates using inner-validation MSPE alone.
 #' MSPE denotes mean squared prediction error, also known as integrated
 #' squared error (ISE). The default KLIEP/uLSIF density-ratio ensemble uses
 #' the same criterion, evaluated on the reconstructed conditional densities.
 #' Both ensembles minimize the quadratic score directly over nonnegative
 #' weights summing to one, including the endpoints. Their loss criterion is
-#' fixed and has no user option.}
+#' fixed and has no user option.
 #'
 #' For repeated cross-fitting estimates \eqn{\hat\tau_s}, `LSIV()` reports
 #' \deqn{\hat\tau_{median} = median_s(\hat\tau_s)}
@@ -750,7 +750,7 @@ lsiv_repeated_median_adjustment <- function(estimates, variances) {
 #' For each QTT, the Berger-Boos interval is calculated within every
 #' cross-fitting repetition. The final lower and upper endpoints are the
 #' respective medians of the split-specific endpoints.
-#' \NTC{Treated-quantile intervals use binomial order-statistic ranks, with no
+#' Treated-quantile intervals use binomial order-statistic ranks, with no
 #' bootstrap simulation. Discrete quantiles are tested using both CDF limits
 #' at a candidate support point. Continuous inversion includes complete cells
 #' between every integration node and observed untreated outcome. An empty
@@ -759,7 +759,7 @@ lsiv_repeated_median_adjustment <- function(estimates, variances) {
 #' and the accepted counterfactual cells. The counterfactual fallback is
 #' unbounded when neither support nor bounds are known. Unknown treated-outcome
 #' bounds can also produce infinite endpoints through exterior binomial ranks.
-#' Infinite endpoints are retained in the endpoint medians.}
+#' Infinite endpoints are retained in the endpoint medians.
 #' When the falsification test is requested, its final p-value is the median of
 #' the repetition-specific multiplier-bootstrap p-values. The final rejection
 #' decision compares this median p-value with `1 - level`.
@@ -769,8 +769,8 @@ lsiv_repeated_median_adjustment <- function(estimates, variances) {
 #' @param Z Binary instrument.
 #' @param X Optional matrix or data frame of covariates.
 #' @param estimand Any of `"ATT"` and `"QTT"`.
-#' @param level \NTC{Confidence level, defaulting to 0.95. The nominal error
-#'   probability is \code{1 - level}.}
+#' @param level Confidence level, defaulting to 0.95. The nominal error
+#'   probability is \code{1 - level}.
 #' @param y_type Outcome type.
 #' @param Overall.Estimation_SL.list Learner groups passed to [MySL()].
 #' @param Overall.Estimation_num.crossfit Number of independently randomized
@@ -786,12 +786,12 @@ lsiv_repeated_median_adjustment <- function(estimates, variances) {
 #' @param y_ref Reference outcome value. When `NULL`, the untreated-outcome
 #'   mean is used for a continuous outcome and zero is used for a binary or
 #'   discrete outcome.
-#' @param outcome_density \NTC{Continuous-outcome baseline-density estimator.
+#' @param outcome_density Continuous-outcome baseline-density estimator.
 #'   The default \code{"np_gss_cv"} combines likelihood-CV \code{np} and
 #'   \code{gss} density candidates using inner-validation MSPE alone.
 #'   \code{"np_normal"} uses only \code{np} with a normal-reference bandwidth,
 #'   and \code{"np_cv"} uses only \code{np} with \code{bwmethod = "cv.ml"}.
-#'   The former name \code{"np_gss"} remains an alias for \code{"np_gss_cv"}.}
+#'   The former name \code{"np_gss"} remains an alias for \code{"np_gss_cv"}.
 #' @param outcome_formula Optional formula for the Gaussian or binned outcome
 #'   working model. Supplying it selects the formula-based GLM for that model.
 #' @param outcome_num.bins Number of bins for the binned density estimator.
@@ -803,10 +803,10 @@ lsiv_repeated_median_adjustment <- function(estimates, variances) {
 #'   observed untreated outcomes.
 #' @param outcome_floor Positive numerical floor for outcome densities.
 #' @param ratio_method Continuous-outcome density-ratio method.
-#' @param ratio_bandwidth \NTC{Bandwidth selection rule. The default
+#' @param ratio_bandwidth Bandwidth selection rule. The default
 #'   \code{"cv_separate"} cross-validates separate outcome and standardized-
 #'   covariate bandwidths. Other choices use common bandwidths or median
-#'   heuristics.}
+#'   heuristics.
 #' @param ratio_bandwidth.cv.grid Distance-quantile probabilities used to
 #'   construct the candidate bandwidths for `"cv_common"` and
 #'   `"cv_separate"`.
@@ -817,26 +817,26 @@ lsiv_repeated_median_adjustment <- function(estimates, variances) {
 #' @param contraction_solver Fixed-point solver.
 #' @param contraction_maxit,contraction_tol Contraction controls.
 #' @param QTT_quantile Quantile indices for QTT.
-#' @param QTT_c1 \NTC{Berger-Boos adjustment constant. Defaults to
+#' @param QTT_c1 Berger-Boos adjustment constant. Defaults to
 #'   \code{0.02 * (1 - level)}, giving 0.001 for a 95 percent interval.
 #'   A user-specified value must lie strictly between zero and
-#'   \code{1 - level}.}
-#' @param QTT_numBB \NTC{Positive integer argument with no effect on QTT
-#'   inference. Treated-quantile intervals use binomial order-statistic ranks.}
-#' @param QTT_support \NTC{Optional complete finite support of the treatment-free
+#'   \code{1 - level}.
+#' @param QTT_numBB Positive integer argument with no effect on QTT
+#'   inference. Treated-quantile intervals use binomial order-statistic ranks.
+#' @param QTT_support Optional complete finite support of the treatment-free
 #'   outcome, as a strictly increasing numeric vector. Supplying it selects
 #'   discrete QTT inference independently of the density-estimation
 #'   \code{y_type}. For example, use \code{0:52} for integer weeks worked.
 #'   When omitted, binary outcomes use \code{c(0, 1)}, discrete outcomes use
-#'   \code{y_grid}, and continuous outcomes use interval inversion.}
-#' @param QTT_bounds \NTC{Optional known lower and upper bounds for both
+#'   \code{y_grid}, and continuous outcomes use interval inversion.
+#' @param QTT_bounds Optional known lower and upper bounds for both
 #'   potential outcomes, supplied as a finite ordered numeric pair. For example,
 #'   use \code{c(0, 52)} for weeks worked. These bounds constrain treated-quantile
 #'   intervals, accepted counterfactual cells, and the fallback for an empty
 #'   inversion, so the QTT interval lies within the implied difference range.
 #'   Binary outcomes default to \code{c(0, 1)}. Otherwise the default is
 #'   \code{NULL}, and neither integration-grid endpoints nor sample extrema
-#'   are interpreted as population bounds.}
+#'   are interpreted as population bounds.
 #' @param falsification Whether to run the falsification test.
 #' @param falsification_num.boot Number of multiplier-bootstrap draws.
 #' @param falsification_num.bin Requested Y and marginal-X bin counts.
@@ -848,40 +848,40 @@ lsiv_repeated_median_adjustment <- function(estimates, variances) {
 #' Character-vector arguments use their first value unless another value is
 #' supplied. The defaults are summarized below.
 #' \itemize{
-#'   \item \NTC{Target and outcome.} The default target is `estimand = "ATT"` with
+#'   \item Target and outcome. The default target is `estimand = "ATT"` with
 #'   `level = 0.95`. The outcome defaults to `y_type = "binary"`, an automatic
 #'   grid and weights, 101 base grid points for a continuous outcome, and an
 #'   automatic reference outcome. The reference is the untreated-outcome mean
 #'   for a continuous outcome and zero otherwise.
-#'   \item \NTC{Overall estimation.} `Overall.Estimation_SL.list = 1L` selects the
+#'   \item Overall estimation. `Overall.Estimation_SL.list = 1L` selects the
 #'   first [MySL()] learner group. Three independently randomized estimates are
 #'   computed by default, each using two folds. Point estimates use their
 #'   repeated-cross-fitting medians. The ATT variance uses the median adjustment,
 #'   while each QTT interval uses the medians of its Berger-Boos endpoints. A
 #'   requested falsification test reports the median of its repeated p-values.
-#'   \item \NTC{Continuous outcome density.} \NTC{The default is
+#'   \item Continuous outcome density. The default is
 #'   \code{outcome_density = "np_gss_cv"}, with likelihood-CV \code{np} and
 #'   \code{gss} candidates, 5 validation folds, and MSPE-only weights.
 #'   The binned alternative uses 12 bins. Observed untreated outcomes are
 #'   included in the grid, \code{outcome_floor = 1e-4}, and formula arguments
-#'   are \code{NULL} by default.}
-#'   \item \NTC{Continuous density ratio.} \NTC{The defaults are
+#'   are \code{NULL} by default.
+#'   \item Continuous density ratio. The defaults are
 #'   \code{ratio_method = "kliep_ulsif"}, \code{ratio_bandwidth = "cv_separate"},
 #'   and \code{ratio_bandwidth.cv.grid = c(0.5, 0.75, 0.9)}, with 100 kernel
 #'   centers, 5 validation folds, a fixed MSPE criterion, no logistic formula,
 #'   and \code{ratio_floor = 1e-4}. Binary and discrete outcomes instead form
-#'   the ratio directly from their fitted mass functions.}
-#'   \item \NTC{Contraction.} `contraction_solver = NULL` selects the closed-form
+#'   the ratio directly from their fitted mass functions.
+#'   \item Contraction. `contraction_solver = NULL` selects the closed-form
 #'   binary solver for a binary outcome and the contraction solver otherwise.
 #'   The iteration limit is 1000 and the tolerance is `1e-10`.
-#'   \item \NTC{QTT.} \NTC{The default quantile indices are 0.25, 0.5, and 0.75.
+#'   \item QTT. The default quantile indices are 0.25, 0.5, and 0.75.
 #'   \code{QTT_c1 = 0.02 * (1 - level)} allocates two percent of the nominal
 #'   error probability, giving 0.001 at the default \code{level = 0.95}.
 #'   \code{QTT_support = NULL} uses the outcome type to choose the inversion.
 #'   \code{QTT_bounds = NULL} leaves outcome bounds unspecified except for
 #'   binary outcomes, which use \code{c(0, 1)}.
-#'   \code{QTT_numBB = 1000L} does not affect inference.}
-#'   \item \NTC{Falsification and diagnostics.} The falsification test and diagnostic
+#'   \code{QTT_numBB = 1000L} does not affect inference.
+#'   \item Falsification and diagnostics. The falsification test and diagnostic
 #'   warnings are off by default. When enabled, the falsification test uses
 #'   1000 bootstrap draws and default marginal bin counts. A `NULL`
 #'   `falsification_floor` invokes the data-dimension default.

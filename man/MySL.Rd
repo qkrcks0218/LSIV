@@ -34,11 +34,11 @@ dropped with a warning, because every machine-learning package is a
 
 \item{obsWeights}{Optional observation weights.}
 
-\item{SL.N}{\NTC{Sample size used to set the GBM minimum-node tuning value.
-`LSIV()` supplies the full analysis sample size.}}
+\item{SL.N}{Sample size used to set the GBM minimum-node tuning value.
+`LSIV()` supplies the full analysis sample size.}
 
-\item{PS.thr}{\NTC{Numeric threshold argument with no effect on the fit.
-Callers apply probability bounds through [lsiv_bound_prob()].}}
+\item{PS.thr}{Numeric threshold argument with no effect on the fit.
+Callers apply probability bounds through [lsiv_bound_prob()].}
 
 \item{CVlist}{Optional list of cross-validation fold assignments.}
 }
@@ -51,9 +51,9 @@ algorithm (van der Laan et al., 2007) with a configurable library of
 base learners.
 }
 \details{
-\NTC{Provides nuisance function estimates for [LSIV()] and [LSIV_LATE()].
+Provides nuisance function estimates for [LSIV()] and [LSIV_LATE()].
 [LSIV()] uses this wrapper for its probability models, while [LSIV_LATE()]
-offers a choice between Super Learner and GLM.}
+offers a choice between Super Learner and GLM.
 
 
 \code{MySL} is a convenience wrapper of the \code{SuperLearner}
@@ -61,23 +61,23 @@ algorithm (van der Laan et al., 2007) implemented in the
 \code{SuperLearner} package (Polley et al., 2025). The function builds
 a library of candidate learners from the groups specified in \code{SL.list}:
 \enumerate{
-  \item \NTC{GLM uses a generalized linear model.}
-  \item \NTC{Lasso/Ridge uses elastic net via \code{glmnet} with
-    \eqn{\alpha \in \{0, 0.5, 1\}}.}
-  \item \NTC{MARS uses multivariate adaptive regression splines via
-    \code{earth} with polynomial degrees 1-5.}
-  \item \NTC{GAM uses a generalized additive model via \code{gam} with
-    spline degrees 1-5.}
-  \item \NTC{XGBoost uses gradient boosted trees via \code{xgboost} with
-    a grid over the number of trees and tree depth.}
-  \item \NTC{Polynomial spline uses polynomial MARS via \code{polymars}
-    with 2-4 knots.}
-  \item \NTC{Random forest uses \code{ranger} with a grid over the
-    number of trees and \code{mtry}.}
-  \item \NTC{GBM uses a gradient boosted model via \code{caret} with
-    \code{gbm} backend.}
-  \item \NTC{1-layer MLP uses a single hidden-layer neural network via
-    \code{caret} with \code{mlpML} backend.}
+  \item GLM uses a generalized linear model.
+  \item Lasso/Ridge uses elastic net via \code{glmnet} with
+    \eqn{\alpha \in \{0, 0.5, 1\}}.
+  \item MARS uses multivariate adaptive regression splines via
+    \code{earth} with polynomial degrees 1-5.
+  \item GAM uses a generalized additive model via \code{gam} with
+    spline degrees 1-5.
+  \item XGBoost uses gradient boosted trees via \code{xgboost} with
+    a grid over the number of trees and tree depth.
+  \item Polynomial spline uses polynomial MARS via \code{polymars}
+    with 2-4 knots.
+  \item Random forest uses \code{ranger} with a grid over the
+    number of trees and \code{mtry}.
+  \item GBM uses a gradient boosted model via \code{caret} with
+    \code{gbm} backend.
+  \item 1-layer MLP uses a single hidden-layer neural network via
+    \code{caret} with \code{mlpML} backend.
 }
 The Super Learner computes the optimal convex combination of these base
 learners using 5-fold cross-validation by default.

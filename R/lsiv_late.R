@@ -167,8 +167,8 @@ lsiv_late_nuisance <- function(Y, A, Z, X, folds, learner, SL.list,
 #' which equals \eqn{E(Y^{(1)} - Y^{(0)} \mid \mathrm{complier})} under the
 #' assumptions of Imbens and Angrist (1994) and Abadie (2003).
 #'
-#' \NTC{This is not the estimand of \code{LSIV()}, \code{LSIV_Liu()} or
-#' \code{LSIV_Sun()}}, which
+#' This is not the estimand of \code{LSIV()}, \code{LSIV_Liu()} or
+#' \code{LSIV_Sun()}, which
 #' all target the ATT \eqn{E(Y^{(1)} - Y^{(0)} \mid A = 1)} under the
 #' logit-separable treatment choice model.  `LSIV_LATE()` assumes monotonicity
 #' instead of separability and identifies a complier-weighted effect.  The two

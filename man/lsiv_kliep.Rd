@@ -43,8 +43,8 @@ Importance Estimation (KLIEP), with separate Gaussian-kernel bandwidths for
 the outcome columns and the covariate columns.
 }
 \details{
-\NTC{Estimates the density ratio \eqn{R_Y} in eq. (15) directly using
-Gaussian kernels.}
+Estimates the density ratio \eqn{R_Y} in eq. (15) directly using
+Gaussian kernels.
 }
 \section{Hyper-parameter tuning}{
 

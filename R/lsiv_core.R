@@ -135,8 +135,8 @@ lsiv_Psi <- function(g, pA1_zm, pA1_zM, fY_zm, fY_zM, RY, weights) {
 #' \eqn{h^{(j+1)} = \tilde\Psi(h^{(j)})} with
 #' \eqn{\tilde\Psi(g) = \Psi(g) / \int \Psi(g)}, which Theorem 3.2 shows
 #' converges to the fixed point from *any* non-negative starting function
-#' integrating to one. \NTC{`"closed-form"` solves the scalar quadratic for a
-#' binary outcome (`M = 2`) exactly.}
+#' integrating to one. `"closed-form"` solves the scalar quadratic for a
+#' binary outcome (`M = 2`) exactly.
 #'
 #' @param pA1_z0,pA1_z1 Numeric vectors of length `n` holding
 #'   \eqn{f(A = 1 \mid Z = 0, X_i)} and \eqn{f(A = 1 \mid Z = 1, X_i)}.

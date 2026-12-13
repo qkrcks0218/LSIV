@@ -43,13 +43,13 @@ are never conflated.
 
 \section{Nuisance estimation}{
 
-\NTC{For a continuous outcome, \code{LSIV()} estimates the baseline density
+For a continuous outcome, \code{LSIV()} estimates the baseline density
 \eqn{f(Y \mid A=0,Z=0,X)} with the default \code{np_gss_cv} ensemble.
 Likelihood-CV \code{np} and \code{gss} density candidates are combined by
 minimizing inner-validation MSPE over nonnegative weights summing to one.
 MSPE denotes mean
 squared prediction error, also known as integrated squared error (ISE).
-The \code{np_normal} and \code{np_cv} alternatives use only \code{np}.}
+The \code{np_normal} and \code{np_cv} alternatives use only \code{np}.
 Its remaining regression nuisances use the Super Learner ensemble of
 [MySL()]. [LSIV_LATE()] retains its own regression
 learner interface but does not require a conditional-density nuisance.
@@ -57,12 +57,12 @@ learner interface but does not require a conditional-density nuisance.
 
 \section{Density-ratio estimation}{
 
-\NTC{For a continuous outcome the fixed point needs the density ratio
+For a continuous outcome the fixed point needs the density ratio
 \eqn{R_Y}. The default KLIEP/uLSIF ensemble combines reconstructed
 conditional densities using MSPE alone. Its loss criterion is fixed.
 \code{ratio_bandwidth = "cv_separate"} selects separate outcome and
 standardized-covariate bandwidths by cross-validation. Standalone KLIEP
-and uLSIF fits remain available through \code{ratio_method}.}
+and uLSIF fits remain available through \code{ratio_method}.
 }
 
 \section{Compiled code}{
@@ -74,7 +74,7 @@ code is unavailable; `options(LSIV.use_cpp = FALSE)` forces the R path.
 }
 
 \author{
-\NTC{Chan Park (maintainer) \email{parkchan@illinois.edu} and
-  Eric J. Tchetgen Tchetgen.}
+Chan Park (maintainer) \email{parkchan@illinois.edu} and
+  Eric J. Tchetgen Tchetgen.
 }
 \keyword{internal}
